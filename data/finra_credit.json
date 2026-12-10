@@ -1,26 +1,26 @@
 {
  "source": "FINRA TRACE (Query API · public credential)",
  "sourceUrl": "https://developer.finra.org/catalog",
- "updatedAt": "2026-12-09T06:11:37.662Z",
- "latestDate": "2026-12-08",
- "prevDate": "2026-12-07",
+ "updatedAt": "2026-12-10T09:58:20.880Z",
+ "latestDate": "2026-12-09",
+ "prevDate": "2026-12-08",
  "note": "공개 등급은 시장 전체 집계만 제공합니다(개별 발행사·CUSIP 없음). 금액 단위는 백만 달러.",
  "segments": [
   {
    "key": "high yield",
    "label": "하이일드",
    "market": "corporate",
-   "advances": 658,
-   "declines": 715,
-   "unchanged": 24,
-   "adRatio": 0.92,
-   "prevAdRatio": 0.502,
-   "high52": 60,
-   "low52": 326,
-   "volumeUsdMn": 6209,
-   "customerBuyUsdMn": 2097,
-   "customerSellUsdMn": 2003,
-   "netCustomerUsdMn": 95,
+   "advances": 780,
+   "declines": 753,
+   "unchanged": 23,
+   "adRatio": 1.036,
+   "prevAdRatio": 0.92,
+   "high52": 78,
+   "low52": 337,
+   "volumeUsdMn": 5291,
+   "customerBuyUsdMn": 1842,
+   "customerSellUsdMn": 1530,
+   "netCustomerUsdMn": 312,
    "history": [
     {
      "date": "2026-10-12",
@@ -185,6 +185,10 @@
     {
      "date": "2026-12-08",
      "adRatio": 0.92
+    },
+    {
+     "date": "2026-12-09",
+     "adRatio": 1.036
     }
    ]
   },
@@ -192,14 +196,14 @@
    "key": "high yield",
    "label": "144A 하이일드",
    "market": "144a",
-   "advances": 793,
-   "declines": 817,
-   "unchanged": 35,
-   "adRatio": 0.971,
-   "prevAdRatio": 0.273,
-   "high52": 17,
-   "low52": 129,
-   "volumeUsdMn": 16099,
+   "advances": 921,
+   "declines": 769,
+   "unchanged": 31,
+   "adRatio": 1.198,
+   "prevAdRatio": 0.971,
+   "high52": 12,
+   "low52": 148,
+   "volumeUsdMn": 12524,
    "customerBuyUsdMn": null,
    "customerSellUsdMn": null,
    "netCustomerUsdMn": null,
@@ -367,6 +371,10 @@
     {
      "date": "2026-12-08",
      "adRatio": 0.971
+    },
+    {
+     "date": "2026-12-09",
+     "adRatio": 1.198
     }
    ]
   },
@@ -374,17 +382,17 @@
    "key": "investment grade",
    "label": "투자등급",
    "market": "corporate",
-   "advances": 5103,
-   "declines": 5450,
-   "unchanged": 67,
-   "adRatio": 0.936,
-   "prevAdRatio": 0.769,
-   "high52": 76,
-   "low52": 572,
-   "volumeUsdMn": 36882,
-   "customerBuyUsdMn": 12578,
-   "customerSellUsdMn": 11641,
-   "netCustomerUsdMn": 937,
+   "advances": 7627,
+   "declines": 3037,
+   "unchanged": 63,
+   "adRatio": 2.511,
+   "prevAdRatio": 0.936,
+   "high52": 83,
+   "low52": 443,
+   "volumeUsdMn": 37092,
+   "customerBuyUsdMn": 13255,
+   "customerSellUsdMn": 12006,
+   "netCustomerUsdMn": 1249,
    "history": [
     {
      "date": "2026-10-12",
@@ -549,6 +557,10 @@
     {
      "date": "2026-12-08",
      "adRatio": 0.936
+    },
+    {
+     "date": "2026-12-09",
+     "adRatio": 2.511
     }
    ]
   },
@@ -556,17 +568,17 @@
    "key": "convertibles",
    "label": "컨버터블",
    "market": "corporate",
-   "advances": 78,
-   "declines": 110,
+   "advances": 114,
+   "declines": 100,
    "unchanged": 3,
-   "adRatio": 0.709,
-   "prevAdRatio": 0.521,
-   "high52": 10,
-   "low52": 21,
-   "volumeUsdMn": 2085,
-   "customerBuyUsdMn": 1055,
-   "customerSellUsdMn": 983,
-   "netCustomerUsdMn": 72,
+   "adRatio": 1.14,
+   "prevAdRatio": 0.709,
+   "high52": 11,
+   "low52": 22,
+   "volumeUsdMn": 2993,
+   "customerBuyUsdMn": 1342,
+   "customerSellUsdMn": 1522,
+   "netCustomerUsdMn": -180,
    "history": [
     {
      "date": "2026-10-12",
@@ -731,6 +743,10 @@
     {
      "date": "2026-12-08",
      "adRatio": 0.709
+    },
+    {
+     "date": "2026-12-09",
+     "adRatio": 1.14
     }
    ]
   }
