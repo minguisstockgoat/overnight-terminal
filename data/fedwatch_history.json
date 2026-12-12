@@ -1873,6 +1873,13 @@
    "cumBp": 0,
    "endRate": 4.165,
    "meetings": []
+  },
+  {
+   "date": "2026-12-12",
+   "base": 4.16,
+   "cumBp": 0,
+   "endRate": 4.16,
+   "meetings": []
   }
  ]
 }
