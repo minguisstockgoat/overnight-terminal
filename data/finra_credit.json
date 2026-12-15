@@ -1,39 +1,27 @@
 {
  "source": "FINRA TRACE (Query API · public credential)",
  "sourceUrl": "https://developer.finra.org/catalog",
- "updatedAt": "2026-12-12T11:31:21.773Z",
- "latestDate": "2026-12-11",
- "prevDate": "2026-12-10",
+ "updatedAt": "2026-12-15T15:45:02.196Z",
+ "latestDate": "2026-12-14",
+ "prevDate": "2026-12-11",
  "note": "공개 등급은 시장 전체 집계만 제공합니다(개별 발행사·CUSIP 없음). 금액 단위는 백만 달러.",
  "segments": [
   {
    "key": "high yield",
    "label": "하이일드",
    "market": "corporate",
-   "advances": 583,
-   "declines": 839,
-   "unchanged": 20,
-   "adRatio": 0.695,
-   "prevAdRatio": 0.588,
-   "high52": 70,
-   "low52": 410,
-   "volumeUsdMn": 3925,
-   "customerBuyUsdMn": 1493,
-   "customerSellUsdMn": 1262,
-   "netCustomerUsdMn": 231,
+   "advances": 626,
+   "declines": 870,
+   "unchanged": 24,
+   "adRatio": 0.72,
+   "prevAdRatio": 0.695,
+   "high52": 42,
+   "low52": 440,
+   "volumeUsdMn": 4133,
+   "customerBuyUsdMn": 1324,
+   "customerSellUsdMn": 1288,
+   "netCustomerUsdMn": 36,
    "history": [
-    {
-     "date": "2026-10-14",
-     "adRatio": 0.614
-    },
-    {
-     "date": "2026-10-15",
-     "adRatio": 1.981
-    },
-    {
-     "date": "2026-10-16",
-     "adRatio": 0.799
-    },
     {
      "date": "2026-10-19",
      "adRatio": 0.509
@@ -189,6 +177,10 @@
     {
      "date": "2026-12-11",
      "adRatio": 0.695
+    },
+    {
+     "date": "2026-12-14",
+     "adRatio": 0.72
     }
    ]
   },
@@ -196,30 +188,18 @@
    "key": "high yield",
    "label": "144A 하이일드",
    "market": "144a",
-   "advances": 668,
-   "declines": 917,
-   "unchanged": 41,
-   "adRatio": 0.728,
-   "prevAdRatio": 0.254,
-   "high52": 16,
-   "low52": 204,
-   "volumeUsdMn": 10080,
+   "advances": 633,
+   "declines": 1060,
+   "unchanged": 38,
+   "adRatio": 0.597,
+   "prevAdRatio": 0.728,
+   "high52": 14,
+   "low52": 235,
+   "volumeUsdMn": 11509,
    "customerBuyUsdMn": null,
    "customerSellUsdMn": null,
    "netCustomerUsdMn": null,
    "history": [
-    {
-     "date": "2026-10-14",
-     "adRatio": 0.202
-    },
-    {
-     "date": "2026-10-15",
-     "adRatio": 2.591
-    },
-    {
-     "date": "2026-10-16",
-     "adRatio": 0.551
-    },
     {
      "date": "2026-10-19",
      "adRatio": 0.427
@@ -375,6 +355,10 @@
     {
      "date": "2026-12-11",
      "adRatio": 0.728
+    },
+    {
+     "date": "2026-12-14",
+     "adRatio": 0.597
     }
    ]
   },
@@ -382,30 +366,18 @@
    "key": "investment grade",
    "label": "투자등급",
    "market": "corporate",
-   "advances": 5882,
-   "declines": 4378,
-   "unchanged": 87,
-   "adRatio": 1.344,
-   "prevAdRatio": 1.363,
-   "high52": 88,
-   "low52": 450,
-   "volumeUsdMn": 33809,
-   "customerBuyUsdMn": 12171,
-   "customerSellUsdMn": 9753,
-   "netCustomerUsdMn": 2418,
+   "advances": 6422,
+   "declines": 4373,
+   "unchanged": 80,
+   "adRatio": 1.469,
+   "prevAdRatio": 1.344,
+   "high52": 92,
+   "low52": 541,
+   "volumeUsdMn": 37002,
+   "customerBuyUsdMn": 13318,
+   "customerSellUsdMn": 12904,
+   "netCustomerUsdMn": 413,
    "history": [
-    {
-     "date": "2026-10-14",
-     "adRatio": 0.945
-    },
-    {
-     "date": "2026-10-15",
-     "adRatio": 5.066
-    },
-    {
-     "date": "2026-10-16",
-     "adRatio": 1
-    },
     {
      "date": "2026-10-19",
      "adRatio": 0.247
@@ -561,6 +533,10 @@
     {
      "date": "2026-12-11",
      "adRatio": 1.344
+    },
+    {
+     "date": "2026-12-14",
+     "adRatio": 1.469
     }
    ]
   },
@@ -568,30 +544,18 @@
    "key": "convertibles",
    "label": "컨버터블",
    "market": "corporate",
-   "advances": 74,
-   "declines": 99,
+   "advances": 65,
+   "declines": 125,
    "unchanged": 2,
-   "adRatio": 0.747,
-   "prevAdRatio": 0.375,
-   "high52": 10,
-   "low52": 26,
-   "volumeUsdMn": 1639,
-   "customerBuyUsdMn": 684,
-   "customerSellUsdMn": 867,
-   "netCustomerUsdMn": -183,
+   "adRatio": 0.52,
+   "prevAdRatio": 0.747,
+   "high52": 7,
+   "low52": 15,
+   "volumeUsdMn": 1270,
+   "customerBuyUsdMn": 570,
+   "customerSellUsdMn": 646,
+   "netCustomerUsdMn": -76,
    "history": [
-    {
-     "date": "2026-10-14",
-     "adRatio": 0.272
-    },
-    {
-     "date": "2026-10-15",
-     "adRatio": 1.39
-    },
-    {
-     "date": "2026-10-16",
-     "adRatio": 0.482
-    },
     {
      "date": "2026-10-19",
      "adRatio": 1.078
@@ -747,6 +711,10 @@
     {
      "date": "2026-12-11",
      "adRatio": 0.747
+    },
+    {
+     "date": "2026-12-14",
+     "adRatio": 0.52
     }
    ]
   }
