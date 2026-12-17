@@ -1,13 +1,13 @@
 {
  "source": "ICE Clear Credit",
  "sourceUrl": "https://status.ice.com/cds-settlement-prices/icc/single-name-instruments",
- "updatedAt": "2026-12-16T09:33:08.175Z",
+ "updatedAt": "2026-12-17T01:50:40.761Z",
  "note": "ICE 공개값은 5Y CDS EOD Price이며, spreadBp는 플랫 해저드 모형으로 환산한 근사 par spread입니다(회수율 40% 가정).",
  "model": {
   "recovery": 0.4,
-  "discountRate": 0.03288,
+  "discountRate": 0.03291,
   "discountSource": "100/500 듀얼쿠폰 2종 역산",
-  "residualBp": 0.3
+  "residualBp": 0.5
  },
  "missing": [],
  "items": [
@@ -17,12 +17,12 @@
    "couponBp": 500,
    "tag": "neocloud",
    "instrument": "COREWEI.SNRFOR.USD.XR14.500.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 77.3163,
-   "spreadBp": 1292.9,
-   "previousEodPrice": 78.0108,
-   "previousSpreadBp": 1262.6
+   "eodPrice": 77.8002,
+   "spreadBp": 1270.5,
+   "previousEodPrice": 77.3163,
+   "previousSpreadBp": 1292.9
   },
   {
    "ticker": "ORCLE",
@@ -30,12 +30,12 @@
    "couponBp": 100,
    "tag": "neocloud",
    "instrument": "ORCLE.SNRFOR.USD.XR14.100.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 89.2358,
-   "spreadBp": 370.6,
-   "previousEodPrice": 89.0959,
-   "previousSpreadBp": 375.3
+   "eodPrice": 89.1395,
+   "spreadBp": 373.5,
+   "previousEodPrice": 89.2358,
+   "previousSpreadBp": 370.6
   },
   {
    "ticker": "EQIX",
@@ -43,11 +43,11 @@
    "couponBp": 100,
    "tag": "datacenter",
    "instrument": "EQIX.SNRFOR.USD.XR14.100.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 98.4837,
-   "spreadBp": 134.8,
-   "previousEodPrice": 98.488,
+   "eodPrice": 98.5106,
+   "spreadBp": 134.2,
+   "previousEodPrice": 98.4837,
    "previousSpreadBp": 134.8
   },
   {
@@ -56,12 +56,12 @@
    "couponBp": 100,
    "tag": "hardware",
    "instrument": "DELLN.SNRFOR.USD.XR14.100.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 99.526,
-   "spreadBp": 110.8,
-   "previousEodPrice": 99.6525,
-   "previousSpreadBp": 107.9
+   "eodPrice": 99.4834,
+   "spreadBp": 111.7,
+   "previousEodPrice": 99.526,
+   "previousSpreadBp": 110.8
   },
   {
    "ticker": "METAPL",
@@ -69,12 +69,12 @@
    "couponBp": 100,
    "tag": "hyperscaler",
    "instrument": "METAPL.SNRFOR.USD.XR14.100.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 99.5282,
-   "spreadBp": 110.7,
-   "previousEodPrice": 99.4842,
-   "previousSpreadBp": 111.7
+   "eodPrice": 99.5038,
+   "spreadBp": 111.3,
+   "previousEodPrice": 99.5282,
+   "previousSpreadBp": 110.7
   },
   {
    "ticker": "AMZN",
@@ -82,12 +82,12 @@
    "couponBp": 100,
    "tag": "hyperscaler",
    "instrument": "AMZN.SNRFOR.USD.XR14.100.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 100.4559,
-   "spreadBp": 89.7,
-   "previousEodPrice": 100.4437,
-   "previousSpreadBp": 90
+   "eodPrice": 100.4849,
+   "spreadBp": 89.1,
+   "previousEodPrice": 100.4559,
+   "previousSpreadBp": 89.7
   },
   {
    "ticker": "MSFT",
@@ -95,12 +95,12 @@
    "couponBp": 100,
    "tag": "hyperscaler",
    "instrument": "MSFT.SNRFOR.USD.XR14.100.2031-12-20",
-   "clearingDate": "2026-12-15",
+   "clearingDate": "2026-12-16",
    "maturity": "2031-12-20",
-   "eodPrice": 102.403,
-   "spreadBp": 46.8,
-   "previousEodPrice": 102.3684,
-   "previousSpreadBp": 47.4
+   "eodPrice": 102.4266,
+   "spreadBp": 46.3,
+   "previousEodPrice": 102.403,
+   "previousSpreadBp": 46.8
   }
  ]
 }
