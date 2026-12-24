@@ -26,4 +26,10 @@ jobs:
           git config user.email "actions@github.com"
           git add data/ice_cds.json
           git diff --cached --quiet && echo "no change" || git commit -m "cds: daily ICE settlement snapshot"
-          git push
+          # 다른 스냅샷 워크플로와 push 가 겹치면 거절된다 — 서로 다른 파일이라 rebase 후 재시도하면 된다
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            sleep $((RANDOM % 8 + 3))
+            git pull --rebase
+          done
+          exit 1
