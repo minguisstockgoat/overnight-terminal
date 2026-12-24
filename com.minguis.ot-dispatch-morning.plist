@@ -17,7 +17,11 @@
   <key>WorkingDirectory</key><string>REPO_PATH</string>
   <key>StartCalendarInterval</key>
   <array>
-    <dict><key>Weekday</key><integer>2 3 4 5 6</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>15</integer></dict>
+    <dict><key>Weekday</key><integer>6</integer><key>Hour</key><integer>6</integer><key>Minute</key><integer>15</integer></dict>
   </array>
   <key>StandardOutPath</key><string>REPO_PATH/com.minguis.ot-dispatch-morning.log</string>
   <key>StandardErrorPath</key><string>REPO_PATH/com.minguis.ot-dispatch-morning.log</string>
