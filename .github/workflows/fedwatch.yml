@@ -20,6 +20,7 @@ jobs:
       - name: Compute FedWatch snapshot
         run: node scripts/fedwatch_snapshot.mjs
       - name: Commit history
+        if: always()   # 스크립트가 경고성 실패(exit 1)를 내도 받은 데이터는 커밋
         run: |
           git config user.name "fedwatch-bot"
           git config user.email "actions@github.com"

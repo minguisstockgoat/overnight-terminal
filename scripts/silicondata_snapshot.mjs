@@ -97,8 +97,19 @@ let forward = previous.forward || null;
 const forwardHistory = previous.forwardHistory || {};
 try {
   const html = await getHtml("/forward-curve-chart");
-  const at = html.indexOf('"data":{"date"');
-  const payload = objectAt(html, at + '"data":'.length);
+  /* 2026-09 개편 이후 페이로드가 {"dataByGpu":{"h100":{date,A100:{..},B200:{..},..},"a100":{..},..}} 로 바뀌었다.
+     탭(h100/a100/b200)마다 같은 전체 커브가 들어 있으므로 날짜가 가장 최신인 것 하나만 쓴다.
+     예전 형태({"data":{"date":..}})도 그대로 받는다. */
+  let payload = null;
+  const byGpuAt = html.indexOf('"dataByGpu":{');
+  if (byGpuAt >= 0) {
+    const tabs = Object.values(objectAt(html, byGpuAt + '"dataByGpu":'.length)).filter(t => t && t.date);
+    payload = tabs.sort((a, b) => String(a.date).localeCompare(String(b.date))).pop() || null;
+  } else {
+    const at = html.indexOf('"data":{"date"');
+    if (at >= 0) payload = objectAt(html, at + '"data":'.length);
+  }
+  if (!payload) throw new Error("no forward payload (페이지 구조 변경?)");
   const curves = {};
   for (const gpu of FORWARD_GPUS) {
     const raw = payload[gpu];
@@ -114,6 +125,7 @@ try {
     }
     forwardHistory[gpu] = { ...(forwardHistory[gpu] || {}), [payload.date]: snap };
   }
+  if (!Object.keys(curves).length) throw new Error("forward payload has no known GPU curves");
   forward = { date: payload.date, curves };
 } catch (e) {
   errors.push(`forward: ${e.message}`);
@@ -135,3 +147,5 @@ writeFileSync("data/silicondata.json", JSON.stringify({
 console.log(`silicondata: ${Object.keys(series).length} series, latest ${latestDate}` +
   (errors.length ? `, errors: ${errors.join(" | ")}` : ""));
 if (!Object.keys(series).length) process.exit(1);
+/* 일부만 실패해도 조용히 넘어가지 않게: 파일은 이미 썼으니(워크플로가 커밋) 실행만 실패로 표시한다 */
+if (errors.length) { for (const e of errors) console.log(`::error::silicondata ${e}`); process.exitCode = 1; }

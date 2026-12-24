@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 매일 09:20 KST: Silicon Data 워크플로를 직접 깨운다(GitHub cron 지연 회피).
+     설치: REPO_PATH 를 실제 clone 경로로 바꿔 ~/Library/LaunchAgents/ 에 복사 후 launchctl load.
+     키는 ~/.config/secrets/keys.env 에서 읽는다(Mac 시간대 KST 전제). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.minguis.ot-dispatch-silicon</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/env</string><string>node</string>
+    <string>REPO_PATH/scripts/dispatch_workflows.mjs</string>
+    <string>silicondata.yml</string>
+  </array>
+  <key>WorkingDirectory</key><string>REPO_PATH</string>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>20</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>REPO_PATH/com.minguis.ot-dispatch-silicon.log</string>
+  <key>StandardErrorPath</key><string>REPO_PATH/com.minguis.ot-dispatch-silicon.log</string>
+  <key>EnvironmentVariables</key>
+  <dict><key>PATH</key><string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
+</dict>
+</plist>

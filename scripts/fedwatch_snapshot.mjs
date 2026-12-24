@@ -53,6 +53,18 @@ function computeFedPath(cfg, prices, todayStr) {
     const ym = [Math.floor(i / 12), i % 12];
     if (!hasMeeting(ym) && implied(ym) != null) { base = implied(ym); baseSrc = zqSym(ym[0], ym[1]); break; }
   }
+  /* 회의 없는 달이 사이에 없을 때(12월 회의 → 1월 회의 등): 당월물은 이미 지난 회의의 변경 전·후가
+     섞인 월평균이라 현행 금리보다 치우친다. 다음 회의가 월 후반(15일 이후)이고 그 다음 달에 회의가
+     없으면, 회의월물 = (현행×d + 회의후×(N-d))/N 을 거꾸로 풀어 현행을 구한다. */
+  if (base == null && firstFut) {
+    const d = +future[0].date.slice(8, 10);
+    const N = new Date(Date.UTC(firstFut[0], firstFut[1] + 1, 0)).getUTCDate();
+    const nx = ymAdd(firstFut[0], firstFut[1], 1);
+    if (d >= 15 && !hasMeeting(nx) && implied(firstFut) != null && implied(nx) != null) {
+      base = (implied(firstFut) * N - implied(nx) * (N - d)) / d;
+      baseSrc = zqSym(firstFut[0], firstFut[1]) + "(회의전 역산)";
+    }
+  }
   if (base == null && implied(curYm) != null) { base = implied(curYm); baseSrc = zqSym(curYm[0], curYm[1]) + "(당월근사)"; }
   if (base == null) return null;
   const rows = [];
@@ -85,3 +97,16 @@ hist.days.sort((a, b) => a.date.localeCompare(b.date));
 if (hist.days.length > 750) hist.days = hist.days.slice(-750);
 writeFileSync("data/fedwatch_history.json", JSON.stringify(hist, null, 1));
 console.log(todayStr, "base=" + path.base, "cumBp=" + path.cumBp, "meetings=" + path.rows.map(r => `${r.label}:${r.diffBp}bp`).join(" "));
+
+/* 조용한 고장 방지: fomc.json 일정이 바닥나면 빈 행만 쌓인다(2026-12-10~24 실제 발생).
+   파일은 이미 썼으니(워크플로가 커밋) 실행만 실패로 표시해 알림이 가게 한다. */
+const futureCount = cfg.meetings.filter(x => x.end >= todayStr).length;
+if (!path.rows.length) {
+  console.log("::error::fedwatch: 남은 FOMC 회의가 없거나 계산 불가 — fomc.json 에 다음 해 일정을 추가하세요");
+  process.exitCode = 1;
+} else if (futureCount <= 1) {
+  console.log("::warning::fedwatch: fomc.json 에 남은 회의가 " + futureCount + "개뿐 — 다음 해 일정을 추가하세요");
+}
+if (cfg.targetMidPct != null && Math.abs(path.base - cfg.targetMidPct) > 0.15) {
+  console.log(`::warning::fedwatch: 내재 EFFR ${path.base}% 와 fomc.json 목표금리 중간값 ${cfg.targetMidPct}% 차이가 큼 — 목표금리 갱신 필요`);
+}

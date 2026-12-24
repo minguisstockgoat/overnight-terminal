@@ -687,6 +687,18 @@ function computeFedPath(cfg, prices, todayStr) {
     const ym = [Math.floor(i / 12), i % 12];
     if (!hasMeeting(ym) && implied(ym) != null) { base = implied(ym); baseSrc = zqSym(ym[0], ym[1]); break; }
   }
+  /* 회의 없는 달이 사이에 없을 때(12월 회의 → 1월 회의 등): 당월물은 이미 지난 회의의 변경 전·후가
+     섞인 월평균이라 현행 금리보다 치우친다. 다음 회의가 월 후반(15일 이후)이고 그 다음 달에 회의가
+     없으면, 회의월물 = (현행×d + 회의후×(N-d))/N 을 거꾸로 풀어 현행을 구한다. */
+  if (base == null && firstFut) {
+    const d = +future[0].date.slice(8, 10);
+    const N = new Date(Date.UTC(firstFut[0], firstFut[1] + 1, 0)).getUTCDate();
+    const nx = ymAdd(firstFut[0], firstFut[1], 1);
+    if (d >= 15 && !hasMeeting(nx) && implied(firstFut) != null && implied(nx) != null) {
+      base = (implied(firstFut) * N - implied(nx) * (N - d)) / d;
+      baseSrc = zqSym(firstFut[0], firstFut[1]) + "(회의전 역산)";
+    }
+  }
   if (base == null && implied(curYm) != null) { base = implied(curYm); baseSrc = zqSym(curYm[0], curYm[1]) + "(당월근사)"; }
   if (base == null) return null;
 

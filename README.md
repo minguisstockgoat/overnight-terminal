@@ -99,3 +99,20 @@ KIS 키(`KIS_APP_KEY` / `KIS_APP_SECRET`)는 `~/.config/secrets/keys.env` 에서
 
 Yahoo 시세는 지연될 수 있다(선물·FX는 대체로 실시간에 가깝고, 지수는 최대 15분 지연 가능).
 투자 판단 참고용이며 시세 정확성을 보장하지 않는다.
+
+## 운영 안정화 (Mac mini 보조 작업)
+
+GitHub Actions 예약(cron)은 3~6시간씩 밀리고, 워크플로가 "성공"이어도 값이 비는 경우가 있었다
+(2026-12: `fomc.json` 일정 소진으로 FedWatch 2주 공백, Silicon Data 페이지 개편으로 선도곡선 3개월 정지).
+
+| launchd 작업 | 시각(KST) | 하는 일 |
+|---|---|---|
+| `com.minguis.ot-dispatch-morning` | 화~토 06:15 | `workflow_dispatch` 로 FedWatch → ICE CDS(06:30) → FINRA(06:45) 실행 |
+| `com.minguis.ot-dispatch-silicon` | 매일 09:20 | Silicon Data 워크플로 실행 |
+| `com.minguis.ot-health` | 매일 07:10, 평일 18:40 | `scripts/healthcheck.mjs` — 문제 있을 때만 텔레그램 알림 |
+
+- 워크플로의 cron 은 예비 경로로 그대로 둔다(두 번 돌아도 결과 동일).
+- 스냅샷 스크립트는 일부 수집 실패·FOMC 일정 소진 시 데이터는 커밋하되 실행을 실패로 표시한다.
+- **해마다 할 일**: 연준이 다음 해 일정을 내면 `fomc.json` 의 `meetings` 에 추가, 금리 변경 시 `targetRange`·`targetMidPct` 갱신.
+  빠뜨리면 healthcheck 가 "남은 회의 1개 이하"·"목표금리 갱신 필요"로 미리 알린다.
+- 수동 점검: `node scripts/healthcheck.mjs --dry`

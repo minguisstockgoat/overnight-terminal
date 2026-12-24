@@ -1,4 +1,5 @@
-k200night.out.log
-k200night.err.log
-node_modules/
 .wrangler/
+*.log
+k200night.err.log
+k200night.out.log
+node_modules/
