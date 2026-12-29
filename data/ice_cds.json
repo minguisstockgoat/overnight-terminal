@@ -1,11 +1,11 @@
 {
  "source": "ICE Clear Credit",
  "sourceUrl": "https://status.ice.com/cds-settlement-prices/icc/single-name-instruments",
- "updatedAt": "2026-12-29T03:49:02.962Z",
+ "updatedAt": "2026-12-29T21:30:23.539Z",
  "note": "ICE 공개값은 5Y CDS EOD Price이며, spreadBp는 플랫 해저드 모형으로 환산한 근사 par spread입니다(회수율 40% 가정).",
  "model": {
   "recovery": 0.4,
-  "discountRate": 0.03541,
+  "discountRate": 0.03522,
   "discountSource": "100/500 듀얼쿠폰 2종 역산",
   "residualBp": 1
  },
@@ -20,7 +20,7 @@
    "clearingDate": "2026-12-28",
    "maturity": "2031-12-20",
    "eodPrice": 80.8077,
-   "spreadBp": 1144.1,
+   "spreadBp": 1143.7,
    "previousEodPrice": 80.8083,
    "previousSpreadBp": 1141.5
   },
@@ -33,7 +33,7 @@
    "clearingDate": "2026-12-28",
    "maturity": "2031-12-20",
    "eodPrice": 89.9873,
-   "spreadBp": 353,
+   "spreadBp": 352.8,
    "previousEodPrice": 89.9735,
    "previousSpreadBp": 352.3
   },
@@ -98,7 +98,7 @@
    "clearingDate": "2026-12-28",
    "maturity": "2031-12-20",
    "eodPrice": 102.4931,
-   "spreadBp": 44.1,
+   "spreadBp": 44.2,
    "previousEodPrice": 102.504,
    "previousSpreadBp": 44.1
   }
