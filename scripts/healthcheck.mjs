@@ -86,7 +86,12 @@ await check("시세 프록시", async () => {
   const u = "https://query1.finance.yahoo.com/v8/finance/spark?symbols=" + encodeURIComponent("ES=F,KRW=X,^TNX,CL=F,BTC-USD") + "&range=2d&interval=5m";
   const j = await getJson(PROXY + encodeURIComponent(u));
   const map = j.spark ? Object.fromEntries(j.spark.result.map(r => [r.symbol, r.response[0]])) : j;
-  const empty = ["ES=F", "KRW=X", "^TNX", "CL=F", "BTC-USD"].filter(s => !(map[s] && (map[s].timestamp || []).length));
+  /* 휴장·거래일 전환 때 Yahoo가 선물 봉만 비워 보내기도 한다. 대시보드는 그때 마지막 체결가로
+     타일을 채우므로(app.js applySeries) 체결가까지 없을 때만 고장으로 본다. */
+  const noBars = ["ES=F", "KRW=X", "^TNX", "CL=F", "BTC-USD"].filter(s => !(map[s] && (map[s].timestamp || []).length));
+  const empty = noBars.filter(s => (map[s]?.fulldayPrice ?? map[s]?.meta?.regularMarketPrice) == null);
+  const quoteOnly = noBars.filter(s => !empty.includes(s));
+  if (quoteOnly.length) notes.push(`시세 프록시: 봉 없이 마지막 체결가만 오는 심볼 ${quoteOnly.join(", ")}`);
   if (empty.length) problems.push(`시세 프록시: 응답은 오는데 값이 빈 심볼 ${empty.join(", ")}`);
   const btc = map["BTC-USD"], ts = btc && btc.timestamp;
   if (ts && ts.length && Date.now() / 1000 - ts[ts.length - 1] > 3600) problems.push("시세 프록시: BTC 시세가 1시간 넘게 멈춤 (Yahoo 지연 또는 캐시 고착)");
