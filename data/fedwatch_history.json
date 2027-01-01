@@ -2092,39 +2092,39 @@
   },
   {
    "date": "2026-12-31",
-   "base": 4.1376,
-   "cumBp": 55.1,
-   "endRate": 4.6883,
+   "base": 4.1419,
+   "cumBp": 81,
+   "endRate": 4.9517,
    "meetings": [
     {
      "label": "1/27",
      "date": "2027-01-27",
-     "post": 4.35,
-     "diffBp": 21.2
+     "post": 4.36,
+     "diffBp": 21.8
     },
     {
      "label": "3/17",
      "date": "2027-03-17",
-     "post": 4.5382,
-     "diffBp": 18.8
+     "post": 4.5704,
+     "diffBp": 21
     },
     {
      "label": "4/28",
      "date": "2027-04-28",
-     "post": 4.625,
-     "diffBp": 8.7
+     "post": 4.69,
+     "diffBp": 12
     },
     {
      "label": "6/9",
      "date": "2027-06-09",
-     "post": 4.7179,
-     "diffBp": 9.3
+     "post": 4.8114,
+     "diffBp": 12.1
     },
     {
      "label": "7/28",
      "date": "2027-07-28",
-     "post": 4.6883,
-     "diffBp": -3
+     "post": 4.9517,
+     "diffBp": 14
     }
    ]
   }

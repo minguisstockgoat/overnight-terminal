@@ -22,7 +22,7 @@ const raw = await res.json();
 const map = raw && raw.spark && Array.isArray(raw.spark.result)
   ? Object.fromEntries(raw.spark.result.map(r => {
       const q = r.response && r.response[0];
-      return [r.symbol, q ? { close: q.indicators?.quote?.[0]?.close, previousClose: q.meta?.previousClose ?? q.meta?.chartPreviousClose } : {}];
+      return [r.symbol, q ? { close: q.indicators?.quote?.[0]?.close, previousClose: q.meta?.previousClose ?? q.meta?.chartPreviousClose, fulldayPrice: q.meta?.regularMarketPrice } : {}];
     }))
   : raw;
 
@@ -30,7 +30,8 @@ const lastNonNull = a => { if (!a) return null; for (let i = a.length - 1; i >= 
 const prices = {};
 for (const s of syms) {
   const d = map[s];
-  const px = d && (lastNonNull(d.close) ?? d.previousClose);
+  /* 봉이 비어 오면(휴장·거래일 전환) 마지막 체결가를 쓴다 — previousClose는 하루 전 값이다 */
+  const px = d && (lastNonNull(d.close) ?? d.fulldayPrice ?? d.previousClose);
   if (px != null) prices[s] = px;
 }
 

@@ -186,6 +186,7 @@ function normalizeSpark(j) {
         timestamp: resp.timestamp,
         close: resp.indicators && resp.indicators.quote[0].close,
         previousClose: resp.meta && (resp.meta.previousClose ?? resp.meta.chartPreviousClose),
+        fulldayPrice: resp.meta && resp.meta.regularMarketPrice,
       };
     }
     return m;
@@ -218,6 +219,7 @@ async function refreshStocks() {
       const r = data.chart && data.chart.result && data.chart.result[0];
       if (!r) throw new Error("empty");
       okAny = true;
+      if (c.sym === "NVDA") lastTrade.us = Math.max(r.meta.regularMarketTime || 0, ...(r.timestamp || [])) || null;
       applySeries(c.sym, {
         timestamp: r.timestamp,
         close: r.indicators.quote[0].close,
@@ -234,10 +236,10 @@ async function refreshStocks() {
 
 function applySeries(sym, d, proxy) {
   const s = state[sym];
-  if (!d || !d.close) { s.err = true; renderTile(sym); return; }
-  const ts = [], px = [];
-  for (let i = 0; i < d.close.length; i++) {
-    if (d.close[i] != null) { ts.push(d.timestamp[i]); px.push(d.close[i]); }
+  if (!d) { s.err = true; renderTile(sym); return; }
+  const ts = [], px = [], close = d.close || [];   // 봉이 없으면 close 키 자체가 빠져서 온다
+  for (let i = 0; i < close.length; i++) {
+    if (close[i] != null) { ts.push(d.timestamp[i]); px.push(close[i]); }
   }
   /* 최근 24시간만 유지 (spark는 2d로 받는다) */
   if (ts.length) {
@@ -246,16 +248,20 @@ function applySeries(sym, d, proxy) {
     while (from < ts.length && ts[from] < cut) from++;
     if (from > 0) { ts.splice(0, from); px.splice(0, from); }
   }
-  if (!px.length && d.rmp == null) { s.err = true; renderTile(sym); return; }
+  /* 휴장·거래일 전환 때 Yahoo가 선물 봉을 통째로 비워 보내는 일이 있다(2027-01-01 선물 14종).
+     그래도 마지막 체결가(fulldayPrice)는 오므로 그 값으로 타일을 채운다. */
+  const quote = d.rmp ?? d.fulldayPrice;
+  if (!px.length && quote == null) { s.err = true; renderTile(sym); return; }
   const conf = SYMBOLS.find(c => c.sym === sym);
   const wsLive = conf.ws && s.srcLive;           // WS가 살아있으면 last는 WS가 관리
-  const newLast = px.length ? px[px.length - 1] : d.rmp;
+  const newLast = px.length ? px[px.length - 1] : quote;
   const prevVal = d.previousClose ?? s.prev;
   const changed = !wsLive && s.last != null && newLast !== s.last;
   const dir = changed ? (newLast > s.last ? "up" : "dn") : null;
   if (!wsLive) s.last = newLast;
   s.prev = prevVal;
-  s.ts = ts; s.px = px;
+  if (px.length) { s.ts = ts; s.px = px; }       // 봉이 비면 이미 받아 둔 차트를 유지
+  s.quoteOnly = !px.length;
   s.updated = Date.now(); s.err = false; s.proxy = proxy;
   renderTile(sym, dir);
 }
@@ -321,6 +327,7 @@ function renderTile(sym, flashDir) {
     parts.push("저 " + fmt(Math.min(...s.px), c.dec));
     parts.push("고 " + fmt(Math.max(...s.px), c.dec));
   }
+  if (s.quoteOnly && !(c.ws && s.srcLive)) parts.push("마지막 체결가");
   if (s.updated) parts.push(new Date(s.updated).toLocaleTimeString("ko-KR", { hour12: false, timeZone: "Asia/Seoul" }));
   if (s.err && s.last == null) parts.push('<span class="t-err">수신 실패</span>');
   footEl.innerHTML = parts.join(" · ");
@@ -425,12 +432,36 @@ function tzParts(tz) {
 }
 const WDN = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
+/* ── 휴장 판정 ──
+ * 휴일표를 두지 않고 실제 체결 시각으로 판단한다. 시간표로는 장중인데 마지막 체결이
+ * 45분 넘게 지났으면 휴장(조기 폐장 포함). 개장 직후 30분은 Yahoo 지연 때문에 시간표를 따른다.
+ * 체결 시각을 못 받았으면(null) 시간표만 쓴다. */
+const lastTrade = { cme: null, us: null };       // epoch 초
+const HOLIDAY_AGE = 45 * 60, OPEN_GRACE = 30;
+function isHoliday(key, minsSinceOpen) {
+  return lastTrade[key] != null && minsSinceOpen >= OPEN_GRACE && Date.now() / 1000 - lastTrade[key] > HOLIDAY_AGE;
+}
+async function refreshCmeTrade() {
+  try {
+    const { data } = await proxyFetch("https://query1.finance.yahoo.com/v8/finance/chart/ES%3DF?range=1d&interval=5m");
+    lastTrade.cme = data.chart.result[0].meta.regularMarketTime ?? null;
+  } catch (e) { lastTrade.cme = null; }
+}
+
 /* KRX 야간파생 18:00~익일 06:00 KST (월 18시 ~ 토 06시) */
-function krxNightOpen() {
+function krxNightScheduled() {
   const sel = tzParts("Asia/Seoul");
   const d = WDN[sel.wd], min = sel.h * 60 + sel.m;
   return (min >= 1080 && d >= 1 && d <= 5) || (min < 360 && d >= 2 && d <= 6);
 }
+/* 주간장이 안 열린 날은 야간장도 없다: KOSPI 마지막 봉 날짜가 야간장이 시작한 날과 다르면 휴장 */
+function krxNightHoliday() {
+  const ts = state["^KS11"].ts;
+  if (!krxNightScheduled() || !ts.length) return false;
+  const day = ms => new Date(ms + 9 * 3600e3).toISOString().slice(0, 10);
+  return day(ts[ts.length - 1] * 1000) !== day(Date.now() - 6 * 3600e3);
+}
+function krxNightOpen() { return krxNightScheduled() && !krxNightHoliday(); }
 
 function tickClock() {
   const sel = tzParts("Asia/Seoul"), nyc = tzParts("America/New_York"), utc = tzParts("UTC");
@@ -441,16 +472,17 @@ function tickClock() {
 
   const badges = [];
   const krxNight = krxNightOpen();
-  badges.push(`<span class="badge ${krxNight ? "on" : ""}">KRX 야간 ${krxNight ? "OPEN" : "CLOSED"}</span>`);
+  badges.push(`<span class="badge ${krxNight ? "on" : ""}">KRX 야간 ${krxNight ? "OPEN" : krxNightHoliday() ? "휴장" : "CLOSED"}</span>`);
   /* 미국 현물장 */
-  badges.push(`<span class="badge ${usSess === "정규장" ? "on" : usSess === "CLOSED" ? "" : "pre"}">US ${usSess}</span>`);
+  badges.push(`<span class="badge ${usSess === "정규장" ? "on" : usSess === "CLOSED" || usSess === "휴장" ? "" : "pre"}">US ${usSess}</span>`);
   /* CME 선물: 일 18:00 ET 개장, 금 17:00 마감, 평일 17~18시 정비 */
   const nd = WDN[nyc.wd], nmin = nyc.h * 60 + nyc.m;
   let cme = false;
   if (nd >= 1 && nd <= 4) cme = !(nmin >= 1020 && nmin < 1080);
   else if (nd === 5) cme = nmin < 1020;
   else if (nd === 0) cme = nmin >= 1080;
-  badges.push(`<span class="badge ${cme ? "on" : ""}">CME ${cme ? "OPEN" : "CLOSED"}</span>`);
+  const cmeHol = cme && isHoliday("cme", (nmin - 1080 + 1440) % 1440);   // 세션 시작 = 18:00 ET
+  badges.push(`<span class="badge ${cme && !cmeHol ? "on" : ""}">CME ${cmeHol ? "휴장" : cme ? "OPEN" : "CLOSED"}</span>`);
   $("sessions").innerHTML = badges.join("");
 }
 let usSess = "CLOSED";
@@ -462,6 +494,7 @@ function usSessionLabel() {
     if (t >= 240 && t < 570) usSess = "프리장";
     else if (t >= 570 && t < 960) usSess = "정규장";
     else if (t >= 960 && t < 1200) usSess = "애프터";
+    if (usSess !== "CLOSED" && isHoliday("us", t - 240)) usSess = "휴장";
   }
   return usSess;
 }
@@ -659,7 +692,7 @@ async function refreshFed() {
     const map = normalizeSpark(data);
     for (const s of syms) {
       const d = map[s];
-      const px = d && (lastNonNull(d.close) ?? d.previousClose);
+      const px = d && (lastNonNull(d.close) ?? d.fulldayPrice ?? d.previousClose);
       if (px != null) fed.prices[s] = px;
     }
     renderFed();
@@ -825,7 +858,7 @@ async function refreshNight() {
     }
 
     if (bd) {
-      const label = d.stale ? "STALE" : d.session === "closed" ? "마감" : "LIVE";
+      const label = krxNightHoliday() ? "휴장" : d.stale ? "STALE" : d.session === "closed" ? "마감" : "LIVE";
       bd.textContent = label;
       bd.className = "t-badge" + (label === "LIVE" ? " live" : "");
     }
@@ -858,7 +891,7 @@ async function loopSpark() {
   sparkTimer = setTimeout(loopSpark, document.hidden ? 120000 : 20000);
 }
 async function loopStocks() {
-  await refreshStocks();
+  await Promise.all([refreshStocks(), refreshCmeTrade()]);
   usSessionLabel();
   stockTimer = setTimeout(loopStocks, document.hidden ? 180000 : 30000);
 }
