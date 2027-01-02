@@ -1,7 +1,7 @@
 {
  "source": "FINRA TRACE (Query API · public credential)",
  "sourceUrl": "https://developer.finra.org/catalog",
- "updatedAt": "2027-01-01T21:45:10.333Z",
+ "updatedAt": "2027-01-02T02:14:47.783Z",
  "latestDate": "2026-12-31",
  "prevDate": "2026-12-30",
  "note": "공개 등급은 시장 전체 집계만 제공합니다(개별 발행사·CUSIP 없음). 금액 단위는 백만 달러.",
@@ -22,10 +22,6 @@
    "customerSellUsdMn": 310,
    "netCustomerUsdMn": -8,
    "history": [
-    {
-     "date": "2026-11-03",
-     "adRatio": 0.813
-    },
     {
      "date": "2026-11-04",
      "adRatio": 2.338
@@ -205,10 +201,6 @@
    "netCustomerUsdMn": null,
    "history": [
     {
-     "date": "2026-11-03",
-     "adRatio": 0.687
-    },
-    {
      "date": "2026-11-04",
      "adRatio": 3.403
     },
@@ -387,10 +379,6 @@
    "netCustomerUsdMn": 762,
    "history": [
     {
-     "date": "2026-11-03",
-     "adRatio": 0.37
-    },
-    {
      "date": "2026-11-04",
      "adRatio": 4.109
     },
@@ -568,10 +556,6 @@
    "customerSellUsdMn": 184,
    "netCustomerUsdMn": 72,
    "history": [
-    {
-     "date": "2026-11-03",
-     "adRatio": 0.949
-    },
     {
      "date": "2026-11-04",
      "adRatio": 1.198
